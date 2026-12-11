@@ -6,6 +6,14 @@
       "use": "@vercel/node"
     },
     {
+      "src": "robots.txt",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "sitemap.xml",
+      "use": "@vercel/static"
+    },
+    {
       "src": "favicon.ico",
       "use": "@vercel/static"
     },
@@ -78,6 +86,14 @@
     {
       "src": "/tools/(.*)",
       "dest": "/tools/$1"
+    },
+    {
+      "src": "/robots.txt",
+      "dest": "/robots.txt"
+    },
+    {
+      "src": "/sitemap.xml",
+      "dest": "/sitemap.xml"
     },
     {
       "src": "/favicon.ico",
