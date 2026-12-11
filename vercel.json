@@ -10,6 +10,10 @@
       "use": "@vercel/static"
     },
     {
+      "src": "google2488b9856a1e6c14.html",
+      "use": "@vercel/static"
+    },
+    {
       "src": "robots.txt",
       "use": "@vercel/static"
     },
@@ -94,6 +98,10 @@
     {
       "src": "/google0ff91bc68c9b615b\\.html",
       "dest": "/google0ff91bc68c9b615b.html"
+    },
+    {
+      "src": "/google2488b9856a1e6c14\\.html",
+      "dest": "/google2488b9856a1e6c14.html"
     },
     {
       "src": "/robots.txt",
