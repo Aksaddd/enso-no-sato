@@ -51,6 +51,21 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+/* Stop iOS Safari from panning sideways toward the off-canvas nav menu.
+   'clip' (Safari 16+) doesn't create a scroll container; 'hidden' is the fallback. */
+html,
+body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+@supports (overflow-x: clip) {
+    html,
+    body {
+        overflow-x: clip;
+    }
+}
+
 /* ============================================
    VIDEO BACKGROUND
    ============================================ */
