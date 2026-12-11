@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ensō no Sato - Luxury Omakase & Izakaya Bar in Huntington, NY.">
-    <title>Ensō no Sato | Omakase & Izakaya Bar</title>
+    <meta name="description" content="Experience chef-led omakase, premium sushi, sashimi, à la carte Japanese dining, curated sake, and handcrafted cocktails in Huntington Village, Long Island.">
+    <title>Ensō no Sato | Omakase & Japanese Cuisine in Huntington, NY</title>
 
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
@@ -30,14 +30,15 @@
         <button class="nav-close" id="navClose" aria-label="Close navigation menu">&times;</button>
         <ul class="nav-links">
             <li><a href="#hero" class="nav-link">Home</a></li>
-            <li><a href="#featured" class="nav-link">Sato Village Duck</a></li>
-            <li><a href="#gallery" class="nav-link">A Glimpse of What Awaits</a></li>
-            <li><a href="#menu" class="nav-link">From the Kitchen</a></li>
-            <li class="nav-group-label" aria-hidden="true">Our Menus</li>
             <li><a href="#omakase" class="nav-link">Omakase Bar</a></li>
+            <li><a href="#appetizers-rolls" class="nav-link">Appetizers &amp; Signature Rolls</a></li>
+            <li><a href="#featured" class="nav-link">Sato Village Duck</a></li>
+            <li><a href="#menu" class="nav-link">From the Kitchen</a></li>
+            <li><a href="#oasis-bar" class="nav-link">Cocktails</a></li>
+            <li><a href="#gallery" class="nav-link">A Glimpse of What Awaits</a></li>
+            <li class="nav-group-label" aria-hidden="true">Our Menus</li>
             <li><a href="#kitchen-bar-menu" class="nav-link">Kitchen &amp; Bar Menu</a></li>
             <li><a href="#weekend-brunch" class="nav-link">Lunch &amp; Brunch</a></li>
-            <li><a href="#oasis-bar" class="nav-link">Cocktails</a></li>
             <li><a href="#happy-hour" class="nav-link">Happy Hour</a></li>
             <li><a href="#story" class="nav-link">Our Story</a></li>
             <li><a href="#hours" class="nav-link">Hours</a></li>
@@ -97,55 +98,6 @@
         </footer>
     </section>
 
-    <!-- Featured Dish -->
-    <section class="featured-section" id="featured">
-        <div class="featured-container">
-            <div class="featured-media">
-                <img src="assets/gallery/sato-village-duck.jpg" alt="Sato Village Duck: sliced roast duck with cucumber, scallion, shiitake, lettuce, thin pancakes and hoisin" loading="lazy" onclick="openMenuLightbox(this.src,'Sato Village Duck','For 2 · $85')">
-            </div>
-            <div class="featured-content">
-                <p class="featured-eyebrow">Featured &middot; New</p>
-                <h2 class="featured-title">Sato Village Duck</h2>
-                <p class="featured-serves">For Two &middot; <span class="featured-price">$85</span></p>
-                <p class="featured-desc">
-                    Lacquered roast duck carved and served with thin pancakes, cucumber, scallion, shiitake, crisp lettuce and house hoisin.
-                </p>
-                <p class="featured-note">Available in limited quantities daily. Call to reserve.</p>
-                <a href="tel:+16314704589" class="featured-cta">Call to Reserve &middot; 631-470-4589</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Gallery Section -->
-    <section class="gallery-section" id="gallery">
-        <div class="gallery-header">
-            <h2 class="gallery-title">A Glimpse of What Awaits</h2>
-            <p class="gallery-subtitle">Tradition reimagined, one course at a time</p>
-            <p class="gallery-experiences-label">Experiences</p>
-        </div>
-
-        <!-- Experiences content -->
-        <div class="experiences-container" id="experiences-container">
-            <div class="experiences-grid">
-
-                <div class="experience-media-item">
-                    <img src="assets/gallery/experience_1.png" alt="Ensō no Sato interior" onclick="openMenuLightbox(this.src,'','')">
-                </div>
-                <div class="experience-media-item">
-                    <img src="assets/gallery/experience_2.png" alt="Ensō no Sato interior" onclick="openMenuLightbox(this.src,'','')">
-                </div>
-                <div class="experience-media-item">
-                    <img src="assets/gallery/experience_3.png" alt="Ensō no Sato interior" onclick="openMenuLightbox(this.src,'','')">
-                </div>
-                <div class="experience-media-item">
-                    <img src="assets/gallery/experience_4.png" alt="Ensō no Sato interior" onclick="openMenuLightbox(this.src,'','')">
-                </div>
-
-            </div>
-        </div>
-
-    </section>
-
     <!-- Lightbox Modal -->
     <div class="lightbox" id="lightbox">
         <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
@@ -160,77 +112,6 @@
         </div>
         <span class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)">&#8250;</span>
     </div>
-
-    <!-- From the Kitchen -->
-    <section class="menu-section" id="menu">
-        <div class="menu-header">
-            <h2 class="menu-title">From the Kitchen</h2>
-            <p class="menu-subtitle">Signatures of the season</p>
-        </div>
-        <div class="menu-grid">
-
-            <div class="menu-item">
-                <div class="menu-image-wrapper">
-                    <img src="assets/gallery/grilled-mackerel.jpg.jpg" alt="Grilled Mackerel" class="menu-image" onclick="openMenuLightbox(this.src,'Grilled Mackerel','Charred leek vinaigrette, mizuna salad')">
-                </div>
-                <div class="menu-info">
-                    <p class="menu-dish-name">Grilled Mackerel</p>
-                    <p class="menu-dish-desc">Charred leek vinaigrette, mizuna salad</p>
-                </div>
-            </div>
-
-            <div class="menu-item">
-                <div class="menu-image-wrapper">
-                    <img src="assets/gallery/wagyu-steak.jpg" alt="Wagyu Steak" class="menu-image" onclick="openMenuLightbox(this.src,'Wagyu Steak','Sliced wagyu, red wine mushroom sauce, shimeji, chives')">
-                </div>
-                <div class="menu-info">
-                    <p class="menu-dish-name">Wagyu Steak</p>
-                    <p class="menu-dish-desc">Sliced wagyu, red wine mushroom sauce, shimeji, chives</p>
-                </div>
-            </div>
-
-            <div class="menu-item">
-                <div class="menu-image-wrapper">
-                    <img src="assets/gallery/yakitoris.jpg.jpg" alt="Yakitori Selection" class="menu-image" onclick="openMenuLightbox(this.src,'Yakitori Selection','Chef\'s rotating skewers from the binchotan grill')">
-                </div>
-                <div class="menu-info">
-                    <p class="menu-dish-name">Yakitori Selection</p>
-                    <p class="menu-dish-desc">Chef's rotating skewers from the binchotan grill</p>
-                </div>
-            </div>
-
-            <div class="menu-item">
-                <div class="menu-image-wrapper">
-                    <img src="assets/gallery/chawanmushi.jpg.jpg" alt="Chawanmushi" class="menu-image" onclick="openMenuLightbox(this.src,'Chawanmushi','Silken egg custard, ikura, black truffle')">
-                </div>
-                <div class="menu-info">
-                    <p class="menu-dish-name">Chawanmushi</p>
-                    <p class="menu-dish-desc">Silken egg custard, ikura, black truffle</p>
-                </div>
-            </div>
-
-            <div class="menu-item">
-                <div class="menu-image-wrapper">
-                    <img src="assets/gallery/eggplant-dengaku.jpg" alt="Eggplant Dengaku" class="menu-image" onclick="openMenuLightbox(this.src,'Eggplant Dengaku','Glazed Japanese eggplant, white miso sauce')">
-                </div>
-                <div class="menu-info">
-                    <p class="menu-dish-name">Eggplant Dengaku</p>
-                    <p class="menu-dish-desc">Glazed Japanese eggplant, white miso sauce</p>
-                </div>
-            </div>
-
-            <div class="menu-item">
-                <div class="menu-image-wrapper">
-                    <img src="assets/gallery/scallop.jpg.jpg" alt="Scallop" class="menu-image" onclick="openMenuLightbox(this.src,'Scallop','Seared scallop, edamame purée, caviar, edible flowers')">
-                </div>
-                <div class="menu-info">
-                    <p class="menu-dish-name">Scallop</p>
-                    <p class="menu-dish-desc">Seared scallop, edamame purée, caviar, edible flowers</p>
-                </div>
-            </div>
-
-        </div>
-    </section>
 
     <!-- Omakase Bar -->
     <section class="menu-section" id="omakase">
@@ -443,6 +324,247 @@
         </div>
     </section>
 
+    <!-- Appetizers & Signature Rolls -->
+    <section class="menu-section" id="appetizers-rolls">
+        <div class="menu-header">
+            <h2 class="menu-title">Appetizers &amp; Signature Rolls</h2>
+            <p class="menu-subtitle">Small plates and house rolls</p>
+        </div>
+        <div class="menu-grid">
+
+            <div class="menu-item">
+                <div class="menu-image-wrapper">
+                    <img src="assets/gallery/tartare.jpg" alt="Tartare" class="menu-image" loading="lazy" onclick="openMenuLightbox(this.src,'Tartare','Hand-cut, shaved cheese, dill, edible flowers, house chips')">
+                </div>
+                <div class="menu-info">
+                    <p class="menu-dish-name">Tartare</p>
+                    <p class="menu-dish-desc">Hand-cut, shaved cheese, dill, edible flowers, house chips</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image-wrapper">
+                    <img src="assets/gallery/tempura.jpg" alt="Tempura" class="menu-image" loading="lazy" onclick="openMenuLightbox(this.src,'Tempura','Shrimp and seasonal vegetables, tentsuyu dipping sauce')">
+                </div>
+                <div class="menu-info">
+                    <p class="menu-dish-name">Tempura</p>
+                    <p class="menu-dish-desc">Shrimp and seasonal vegetables, tentsuyu dipping sauce</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image-wrapper">
+                    <img src="assets/gallery/uni-monaka.jpg" alt="Uni Seafood Monaka" class="menu-image" loading="lazy" onclick="openMenuLightbox(this.src,'Uni Seafood Monaka','Crisp monaka shell, diced shellfish, uni, microgreens')">
+                </div>
+                <div class="menu-info">
+                    <p class="menu-dish-name">Uni Seafood Monaka</p>
+                    <p class="menu-dish-desc">Crisp monaka shell, diced shellfish, uni, microgreens</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image-wrapper">
+                    <img src="assets/gallery/toro-tartare.jpg" alt="Toro Tartare" class="menu-image" loading="lazy" onclick="openMenuLightbox(this.src,'Toro Tartare','Fatty tuna, caviar, shiso, ogonori seaweed')">
+                </div>
+                <div class="menu-info">
+                    <p class="menu-dish-name">Toro Tartare</p>
+                    <p class="menu-dish-desc">Fatty tuna, caviar, shiso, ogonori seaweed</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image-wrapper">
+                    <img src="assets/gallery/salmon-crudo.jpg" alt="Salmon Crudo" class="menu-image" loading="lazy" onclick="openMenuLightbox(this.src,'Salmon Crudo','Citrus broth, kumquat, pickled shallot, dill oil')">
+                </div>
+                <div class="menu-info">
+                    <p class="menu-dish-name">Salmon Crudo</p>
+                    <p class="menu-dish-desc">Citrus broth, kumquat, pickled shallot, dill oil</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image-wrapper">
+                    <img src="assets/gallery/tuna-crudo.jpg" alt="Tuna Crudo" class="menu-image" loading="lazy" onclick="openMenuLightbox(this.src,'Tuna Crudo','Pickled radish and shallot, herb oil, dill')">
+                </div>
+                <div class="menu-info">
+                    <p class="menu-dish-name">Tuna Crudo</p>
+                    <p class="menu-dish-desc">Pickled radish and shallot, herb oil, dill</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image-wrapper">
+                    <img src="assets/gallery/roll-tuna-caviar.jpg" alt="Tuna Caviar Roll" class="menu-image" loading="lazy" onclick="openMenuLightbox(this.src,'Tuna Caviar Roll','Wrapped in lean tuna, topped with caviar, citrus sauce')">
+                </div>
+                <div class="menu-info">
+                    <p class="menu-dish-name">Tuna Caviar Roll</p>
+                    <p class="menu-dish-desc">Wrapped in lean tuna, topped with caviar, citrus sauce</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image-wrapper">
+                    <img src="assets/gallery/roll-aburi-shrimp-tempura.jpg" alt="Aburi Shrimp Tempura Roll" class="menu-image" loading="lazy" onclick="openMenuLightbox(this.src,'Aburi Shrimp Tempura Roll','Shrimp tempura, torched white fish, green herb sauce')">
+                </div>
+                <div class="menu-info">
+                    <p class="menu-dish-name">Aburi Shrimp Tempura Roll</p>
+                    <p class="menu-dish-desc">Shrimp tempura, torched white fish, green herb sauce</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image-wrapper">
+                    <img src="assets/gallery/roll-shiso-crab.jpg" alt="Shiso Crab Roll" class="menu-image" loading="lazy" onclick="openMenuLightbox(this.src,'Shiso Crab Roll','Crab, cucumber, white fish, shredded shiso')">
+                </div>
+                <div class="menu-info">
+                    <p class="menu-dish-name">Shiso Crab Roll</p>
+                    <p class="menu-dish-desc">Crab, cucumber, white fish, shredded shiso</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image-wrapper">
+                    <img src="assets/gallery/roll-wagyu-foie-gras.jpg" alt="Wagyu Foie Gras Roll" class="menu-image" loading="lazy" onclick="openMenuLightbox(this.src,'Wagyu Foie Gras Roll','Seared wagyu, foie gras, house sauce')">
+                </div>
+                <div class="menu-info">
+                    <p class="menu-dish-name">Wagyu Foie Gras Roll</p>
+                    <p class="menu-dish-desc">Seared wagyu, foie gras, house sauce</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Featured Dish -->
+    <section class="featured-section" id="featured">
+        <div class="featured-container">
+            <div class="featured-media">
+                <img src="assets/gallery/sato-village-duck.jpg" alt="Sato Village Duck: sliced roast duck with cucumber, scallion, shiitake, lettuce, thin pancakes and hoisin" loading="lazy" onclick="openMenuLightbox(this.src,'Sato Village Duck','For 2 · $85')">
+            </div>
+            <div class="featured-content">
+                <p class="featured-eyebrow">Featured &middot; New</p>
+                <h2 class="featured-title">Sato Village Duck</h2>
+                <p class="featured-serves">For Two &middot; <span class="featured-price">$85</span></p>
+                <p class="featured-desc">
+                    Lacquered roast duck carved and served with thin pancakes, cucumber, scallion, shiitake, crisp lettuce and house hoisin.
+                </p>
+                <p class="featured-note">Available in limited quantities daily. Call to reserve.</p>
+                <a href="tel:+16314704589" class="featured-cta">Call to Reserve &middot; 631-470-4589</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- From the Kitchen -->
+    <section class="menu-section" id="menu">
+        <div class="menu-header">
+            <h2 class="menu-title">From the Kitchen</h2>
+            <p class="menu-subtitle">Signatures of the season</p>
+        </div>
+        <div class="menu-grid">
+
+            <div class="menu-item">
+                <div class="menu-image-wrapper">
+                    <img src="assets/gallery/grilled-mackerel.jpg.jpg" alt="Grilled Mackerel" class="menu-image" onclick="openMenuLightbox(this.src,'Grilled Mackerel','Charred leek vinaigrette, mizuna salad')">
+                </div>
+                <div class="menu-info">
+                    <p class="menu-dish-name">Grilled Mackerel</p>
+                    <p class="menu-dish-desc">Charred leek vinaigrette, mizuna salad</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image-wrapper">
+                    <img src="assets/gallery/wagyu-steak.jpg" alt="Wagyu Steak" class="menu-image" onclick="openMenuLightbox(this.src,'Wagyu Steak','Sliced wagyu, red wine mushroom sauce, shimeji, chives')">
+                </div>
+                <div class="menu-info">
+                    <p class="menu-dish-name">Wagyu Steak</p>
+                    <p class="menu-dish-desc">Sliced wagyu, red wine mushroom sauce, shimeji, chives</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image-wrapper">
+                    <img src="assets/gallery/yakitoris.jpg.jpg" alt="Yakitori Selection" class="menu-image" onclick="openMenuLightbox(this.src,'Yakitori Selection','Chef\'s rotating skewers from the binchotan grill')">
+                </div>
+                <div class="menu-info">
+                    <p class="menu-dish-name">Yakitori Selection</p>
+                    <p class="menu-dish-desc">Chef's rotating skewers from the binchotan grill</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image-wrapper">
+                    <img src="assets/gallery/chawanmushi.jpg.jpg" alt="Chawanmushi" class="menu-image" onclick="openMenuLightbox(this.src,'Chawanmushi','Silken egg custard, ikura, black truffle')">
+                </div>
+                <div class="menu-info">
+                    <p class="menu-dish-name">Chawanmushi</p>
+                    <p class="menu-dish-desc">Silken egg custard, ikura, black truffle</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image-wrapper">
+                    <img src="assets/gallery/eggplant-dengaku.jpg" alt="Eggplant Dengaku" class="menu-image" onclick="openMenuLightbox(this.src,'Eggplant Dengaku','Glazed Japanese eggplant, white miso sauce')">
+                </div>
+                <div class="menu-info">
+                    <p class="menu-dish-name">Eggplant Dengaku</p>
+                    <p class="menu-dish-desc">Glazed Japanese eggplant, white miso sauce</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image-wrapper">
+                    <img src="assets/gallery/scallop.jpg.jpg" alt="Scallop" class="menu-image" onclick="openMenuLightbox(this.src,'Scallop','Seared scallop, edamame purée, caviar, edible flowers')">
+                </div>
+                <div class="menu-info">
+                    <p class="menu-dish-name">Scallop</p>
+                    <p class="menu-dish-desc">Seared scallop, edamame purée, caviar, edible flowers</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image-wrapper">
+                    <img src="assets/gallery/scallop-asparagus.jpg" alt="Scallop &amp; Asparagus" class="menu-image" loading="lazy" onclick="openMenuLightbox(this.src,'Scallop &amp; Asparagus','Seared scallops, salmon tartare, herb purée, asparagus')">
+                </div>
+                <div class="menu-info">
+                    <p class="menu-dish-name">Scallop &amp; Asparagus</p>
+                    <p class="menu-dish-desc">Seared scallops, salmon tartare, herb purée, asparagus</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image-wrapper">
+                    <img src="assets/gallery/yakitori-rice-plate.jpg" alt="Yakitori Rice Plate" class="menu-image" loading="lazy" onclick="openMenuLightbox(this.src,'Yakitori Rice Plate','Grilled chicken skewers over rice, seaweed salad, spicy kani salad, oshinko')">
+                </div>
+                <div class="menu-info">
+                    <p class="menu-dish-name">Yakitori Rice Plate</p>
+                    <p class="menu-dish-desc">Grilled chicken skewers over rice, seaweed salad, spicy kani salad, oshinko</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image-wrapper">
+                    <img src="assets/gallery/wagyu-foie-gras-broth.jpg" alt="Wagyu &amp; Foie Gras" class="menu-image" loading="lazy" onclick="openMenuLightbox(this.src,'Wagyu &amp; Foie Gras','Seared wagyu, foie gras, warm broth, seaweed')">
+                </div>
+                <div class="menu-info">
+                    <p class="menu-dish-name">Wagyu &amp; Foie Gras</p>
+                    <p class="menu-dish-desc">Seared wagyu, foie gras, warm broth, seaweed</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image-wrapper">
+                    <img src="assets/gallery/chirashi.jpg" alt="Chirashi" class="menu-image" loading="lazy" onclick="openMenuLightbox(this.src,'Chirashi','Chef selection of sashimi over sushi rice, tamago')">
+                </div>
+                <div class="menu-info">
+                    <p class="menu-dish-name">Chirashi</p>
+                    <p class="menu-dish-desc">Chef selection of sashimi over sushi rice, tamago</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
     <!-- Cocktails -->
     <section class="drinks-section" id="oasis-bar">
         <div class="drinks-header">
@@ -491,6 +613,36 @@
             </div>
 
         </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="gallery-header">
+            <h2 class="gallery-title">A Glimpse of What Awaits</h2>
+            <p class="gallery-subtitle">Tradition reimagined, one course at a time</p>
+            <p class="gallery-experiences-label">Experiences</p>
+        </div>
+
+        <!-- Experiences content -->
+        <div class="experiences-container" id="experiences-container">
+            <div class="experiences-grid">
+
+                <div class="experience-media-item">
+                    <img src="assets/gallery/experience_1.png" alt="Ensō no Sato interior" onclick="openMenuLightbox(this.src,'','')">
+                </div>
+                <div class="experience-media-item">
+                    <img src="assets/gallery/experience_2.png" alt="Ensō no Sato interior" onclick="openMenuLightbox(this.src,'','')">
+                </div>
+                <div class="experience-media-item">
+                    <img src="assets/gallery/experience_3.png" alt="Ensō no Sato interior" onclick="openMenuLightbox(this.src,'','')">
+                </div>
+                <div class="experience-media-item">
+                    <img src="assets/gallery/experience_4.png" alt="Ensō no Sato interior" onclick="openMenuLightbox(this.src,'','')">
+                </div>
+
+            </div>
+        </div>
+
     </section>
 
     <!-- Omakase Pricing -->
