@@ -3,6 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) - Google Ads AW-17960944918 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17960944918"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'AW-17960944918');
+
+        // Google Ads conversion: a visitor taps Reserve (Resy), Call, or Order Online (Toast).
+        // The site has no on-site checkout/confirmation page, so these clicks are the conversion.
+        // Listener runs in the capture phase so the Resy widget's own click handler can't swallow it.
+        (function () {
+            var SEND_TO = 'AW-17960944918/RncICOvS8IYcEJaKufRC';
+            function kind(href) {
+                if (!href) return null;
+                if (href.indexOf('resy.com') !== -1) return 'reservation';
+                if (href.indexOf('tel:') === 0) return 'call';
+                if (href.indexOf('toasttab.com') !== -1) return 'online_order';
+                return null;
+            }
+            document.addEventListener('click', function (e) {
+                var a = e.target.closest && e.target.closest('a[href]');
+                var k = a && kind(a.getAttribute('href'));
+                if (!k) return;
+                gtag('event', 'conversion', {
+                    send_to: SEND_TO,
+                    value: 1.0,
+                    currency: 'USD',
+                    transport_type: 'beacon'
+                });
+                gtag('event', k + '_click', { transport_type: 'beacon' });
+            }, true);
+        })();
+    </script>
+
     <meta name="description" content="Experience chef-led omakase, premium sushi, sashimi, à la carte Japanese dining, curated sake, and handcrafted cocktails in Huntington Village, Long Island.">
     <title>Ensō no Sato | Omakase & Japanese Cuisine in Huntington, NY</title>
 
