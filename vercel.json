@@ -6,6 +6,10 @@
       "use": "@vercel/node"
     },
     {
+      "src": "google0ff91bc68c9b615b.html",
+      "use": "@vercel/static"
+    },
+    {
       "src": "robots.txt",
       "use": "@vercel/static"
     },
@@ -86,6 +90,10 @@
     {
       "src": "/tools/(.*)",
       "dest": "/tools/$1"
+    },
+    {
+      "src": "/google0ff91bc68c9b615b\\.html",
+      "dest": "/google0ff91bc68c9b615b.html"
     },
     {
       "src": "/robots.txt",
