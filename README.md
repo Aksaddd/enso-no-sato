@@ -22,6 +22,12 @@ A luxury minimalist website for Ensō no Sato, a Japanese omakase and izakaya re
 - Fully responsive design for all devices
 - Menu prices and hours can be driven dynamically from the database
 
+### Ensō Rewards (`/join`, `/admin/rewards`)
+- Loyalty program: guests sign up at `/join` and earn points on every visit
+- Live-updating cards in **Apple Wallet** and **Google Wallet**, plus a web card
+- Staff console for scanning cards, adding points and redeeming rewards (staff PINs, manager controls)
+- Setup, costs and environment variables: [`lib/rewards/README.md`](lib/rewards/README.md)
+
 ### Admin Portal (`/admin`)
 - Secure login authentication
 - **Menu Management:** Add, edit, delete menu/experience items with prices
@@ -34,7 +40,8 @@ A luxury minimalist website for Ensō no Sato, a Japanese omakase and izakaya re
 ## Project Structure
 
 Everything the live site needs is at the repo root or inside `assets/`, `admin/`,
-and `tools/` (these are the only paths Vercel deploys — see `vercel.json`).
+`tools/` and `rewards/` (these are the only static paths Vercel deploys — see `vercel.json`).
+`lib/` is bundled into the server function, not served publicly.
 Design/working files live in `design-source/` and are **not** deployed.
 
 ```
@@ -50,7 +57,12 @@ enso-no-sato/
 │
 ├── admin/                  # Admin CMS (served statically, gated by server.js auth)
 │   ├── login.html          #   Admin login page
-│   └── dashboard.html      #   Admin dashboard (menu / gallery / hours / chefs)
+│   ├── dashboard.html      #   Admin dashboard (menu / gallery / hours / chefs)
+│   └── rewards.html        #   Rewards staff/manager console
+│
+├── rewards/                # Public loyalty pages: sign-up (/join) and member card
+│
+├── lib/rewards/            # Rewards backend: API routes, models, Apple/Google Wallet
 │
 ├── assets/                 # Everything served to the browser
 │   ├── logo.png            #   Restaurant logo (used site-wide)

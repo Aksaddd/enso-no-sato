@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>My Card | Ensō Rewards</title>
+    <meta name="robots" content="noindex">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/rewards/rewards.css">
+</head>
+<body>
+<main class="wrap">
+    <div id="loading" class="skeleton">Opening your card…</div>
+
+    <div id="missing" class="hidden" style="text-align:center">
+        <div class="brand"><a href="/"><img src="/assets/logo.png" alt="Ensō no Sato"></a></div>
+        <h1>Find your card</h1>
+        <p class="lede">We couldn't find a card on this device.</p>
+        <div class="divider"></div>
+        <p class="note" style="margin-bottom:1.5rem">If you're already a member, ask your server to look up your card. They can show you a code to scan that brings your card back to this phone.</p>
+        <a class="btn" href="/rewards/">Join Ensō Rewards</a>
+    </div>
+
+    <div id="content" class="hidden">
+        <div id="welcome" class="welcome hidden"></div>
+
+        <div class="card">
+            <div class="card-top">
+                <img src="/assets/logo.png" alt="">
+                <div>
+                    <div class="label">POINTS</div>
+                    <div class="pts" id="pts">0</div>
+                </div>
+            </div>
+            <div class="card-strip"><div class="member" id="memberName"></div></div>
+            <div class="card-body">
+                <div class="card-meta">
+                    <div><div class="label">Next reward</div><div class="value" id="nextReward">—</div></div>
+                    <div style="text-align:right"><div class="label">Since</div><div class="value" id="since"></div></div>
+                </div>
+                <div class="qr" id="qr" aria-label="Your card's QR code"></div>
+                <div class="card-number" id="cardNumber"></div>
+            </div>
+        </div>
+
+        <div class="wallets" id="wallets"></div>
+        <p class="note" style="margin-top:0.9rem">Show this code to your server before you pay.</p>
+
+        <div class="progress" id="progressWrap">
+            <div class="progress-bar"><span id="progressBar"></span></div>
+            <p id="progressText"></p>
+        </div>
+
+        <div class="available hidden" id="available">
+            <p>Ready to redeem. Just ask your server:</p>
+            <ul id="availableList"></ul>
+        </div>
+
+        <section>
+            <h2>Rewards</h2>
+            <ul class="ladder" id="ladder"></ul>
+        </section>
+
+        <section>
+            <h2>Activity</h2>
+            <ul class="history" id="history"></ul>
+        </section>
+
+        <section>
+            <h2>Terms</h2>
+            <p class="terms" id="terms"></p>
+        </section>
+
+        <footer class="small">
+            <a href="/">Ensō no Sato</a> · <a href="tel:+16314704589">631-470-4589</a><br><br>
+            <a href="#" id="forget">Remove this card from this device</a>
+        </footer>
+    </div>
+</main>
+
+<script src="/rewards/wallet-buttons.js"></script>
+<script>
+(function () {
+    var hash = new URLSearchParams(location.hash.slice(1));
+    var token = hash.get('t') || EnsoRewards.loadToken();
+    var $ = function (id) { return document.getElementById(id); };
+
+    if (!token) {
+        $('loading').classList.add('hidden');
+        $('missing').classList.remove('hidden');
+        return;
+    }
+    EnsoRewards.saveToken(token);
+
+    $('forget').addEventListener('click', function (e) {
+        e.preventDefault();
+        if (!confirm('Remove this card from this browser? Your points stay safe. Your server can always look up your card.')) return;
+        EnsoRewards.clearToken();
+        location.replace('/rewards/');
+    });
+
+    function fmt(n) { return Number(n).toLocaleString('en-US'); }
+
+    function render(data) {
+        var m = data.member;
+        $('pts').textContent = fmt(m.points);
+        $('memberName').textContent = (m.firstName + ' ' + (m.lastName || '')).trim();
+        $('nextReward').textContent = m.nextRewardText || '—';
+        $('since').textContent = m.memberSince;
+        $('qr').innerHTML = data.qrSvg; // server-generated SVG of the card number only
+        $('cardNumber').textContent = m.cardNumberFormatted;
+        EnsoRewards.renderWallets($('wallets'), token, data.wallets);
+
+        if (m.nextReward) {
+            var pct = Math.min(100, Math.round((m.points / m.nextReward.cost) * 100));
+            setTimeout(function () { $('progressBar').style.width = pct + '%'; }, 100);
+            $('progressText').textContent = fmt(m.nextReward.cost - m.points) + ' points to ' + m.nextReward.name;
+        } else {
+            $('progressWrap').classList.add('hidden');
+        }
+
+        var avail = $('availableList');
+        avail.innerHTML = '';
+        data.available.forEach(function (r) {
+            var li = document.createElement('li');
+            li.textContent = r.name;
+            avail.appendChild(li);
+        });
+        $('available').classList.toggle('hidden', !data.available.length);
+
+        var ladder = $('ladder');
+        ladder.innerHTML = '';
+        data.rewards.forEach(function (r) {
+            var li = document.createElement('li');
+            if (r.cost <= m.points) li.className = 'unlocked';
+            li.innerHTML = '<span><span class="name"></span><span class="desc"></span></span><span class="cost"></span>';
+            li.querySelector('.name').textContent = r.name;
+            li.querySelector('.desc').textContent = r.description || '';
+            li.querySelector('.cost').textContent = fmt(r.cost) + ' pts';
+            ladder.appendChild(li);
+        });
+
+        var hist = $('history');
+        hist.innerHTML = '';
+        if (!data.history.length) hist.innerHTML = '<li><span>No activity yet</span></li>';
+        data.history.forEach(function (t) {
+            var li = document.createElement('li');
+            if (t.voided) li.className = 'voided';
+            li.innerHTML = '<span><span class="what"></span><span class="when"></span></span><span class="pts"></span>';
+            li.querySelector('.what').textContent = t.label;
+            li.querySelector('.when').textContent = new Date(t.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            var p = li.querySelector('.pts');
+            p.textContent = (t.points > 0 ? '+' : '') + fmt(t.points);
+            if (t.points > 0) p.classList.add('plus');
+            hist.appendChild(li);
+        });
+
+        $('terms').textContent = data.terms || '';
+        $('loading').classList.add('hidden');
+        $('content').classList.remove('hidden');
+    }
+
+    if (new URLSearchParams(location.search).get('welcome')) {
+        $('welcome').textContent = 'Welcome to Ensō Rewards. Add your card to your wallet so it is ready at the table.';
+        $('welcome').classList.remove('hidden');
+        history.replaceState(null, '', location.pathname + location.hash);
+    }
+
+    function load() {
+        fetch('/api/rewards/me', { headers: { 'X-Card-Token': token }, cache: 'no-store' })
+            .then(function (r) {
+                if (r.status === 404 || r.status === 401) { EnsoRewards.clearToken(); throw new Error('missing'); }
+                return r.json();
+            })
+            .then(function (data) {
+                // Terms live on the program endpoint; fetch once alongside.
+                return fetch('/api/rewards/program').then(function (r) { return r.json(); }).then(function (p) {
+                    data.terms = p.terms;
+                    render(data);
+                });
+            })
+            .catch(function (err) {
+                $('loading').classList.add('hidden');
+                if (err.message === 'missing') $('missing').classList.remove('hidden');
+                else $('loading').textContent = 'We could not load your card. Please check your connection and refresh.';
+                if (err.message !== 'missing') $('loading').classList.remove('hidden');
+            });
+    }
+    load();
+    // Refresh when the guest comes back to the tab (e.g. right after the server adds points).
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+})();
+</script>
+</body>
+</html>

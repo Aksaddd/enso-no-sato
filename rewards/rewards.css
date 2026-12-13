@@ -1,0 +1,193 @@
+/* Ensō Rewards: guest-facing pages (join + card). Uses the site's palette. */
+:root {
+    --bg: #0a0a0a;
+    --bg-2: #141414;
+    --bg-3: #1b1b1b;
+    --text: #f5f2eb;
+    --text-2: #c4bfb3;
+    --text-3: #8a857a;
+    --gold: #c9a962;
+    --gold-soft: rgba(201, 169, 98, 0.35);
+    --red: #c23a3a;
+    --line: rgba(255, 255, 255, 0.1);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--serif);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+a { color: var(--gold); }
+img, svg { display: block; max-width: 100%; }
+
+.wrap { width: 100%; max-width: 480px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+
+.brand { text-align: center; margin-bottom: 2rem; }
+.brand a { display: inline-block; }
+.brand img { width: 96px; height: 96px; margin: 0 auto; }
+
+.eyebrow {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: center;
+}
+h1 {
+    font-weight: 300;
+    font-size: clamp(2rem, 8vw, 2.6rem);
+    letter-spacing: 0.04em;
+    text-align: center;
+    line-height: 1.15;
+    margin: 0.5rem 0 0.75rem;
+}
+.lede { text-align: center; color: var(--text-2); font-size: 1.15rem; font-style: italic; }
+.divider { width: 40px; height: 1px; background: var(--gold-soft); margin: 2rem auto; }
+
+h2 {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 1rem;
+}
+
+.ladder { list-style: none; border-top: 1px solid var(--line); }
+.ladder li {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+    padding: 0.85rem 0; border-bottom: 1px solid var(--line);
+}
+.ladder .name { font-size: 1.15rem; }
+.ladder .desc { display: block; color: var(--text-3); font-size: 0.95rem; font-style: italic; }
+.ladder .cost { font-family: var(--sans); font-size: 0.8rem; color: var(--gold); white-space: nowrap; letter-spacing: 0.05em; }
+.ladder li.unlocked .name::after { content: ' ✓'; color: var(--gold); }
+
+/* Forms */
+form { display: grid; gap: 1rem; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+label { display: grid; gap: 0.35rem; font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); }
+label .opt { text-transform: none; letter-spacing: 0; color: var(--text-3); opacity: 0.7; }
+input, select, textarea {
+    width: 100%;
+    font: 400 16px/1.4 var(--sans); /* 16px stops iOS zoom-on-focus */
+    color: var(--text);
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 0.8rem 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+.check { display: flex; gap: 0.7rem; align-items: flex-start; text-transform: none; letter-spacing: 0; font-size: 0.85rem; color: var(--text-2); line-height: 1.5; }
+.check input { width: 18px; height: 18px; margin-top: 2px; flex: none; accent-color: var(--gold); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    width: 100%;
+    font: 500 0.8rem/1 var(--sans);
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--bg); background: var(--gold);
+    border: 1px solid var(--gold); border-radius: 6px;
+    padding: 1.05rem 1.25rem;
+    cursor: pointer; text-decoration: none;
+    transition: opacity 0.2s, background 0.2s;
+}
+.btn:hover { opacity: 0.9; }
+.btn[disabled] { opacity: 0.5; cursor: wait; }
+.btn.ghost { background: transparent; color: var(--gold); }
+
+.wallet-btn {
+    display: flex; align-items: center; justify-content: center; gap: 0.7rem;
+    width: 100%; min-height: 52px;
+    background: #000; color: #fff;
+    border: 1px solid #a6a6a6; border-radius: 10px;
+    font: 500 1rem/1 var(--sans);
+    text-decoration: none;
+}
+.wallet-btn svg { width: 26px; height: 26px; flex: none; }
+.wallet-btn small { display: block; font-size: 0.68rem; font-weight: 400; opacity: 0.85; margin-bottom: 3px; }
+.wallets { display: grid; gap: 0.75rem; margin-top: 1.25rem; }
+
+.error {
+    font-family: var(--sans); font-size: 0.9rem;
+    color: #f2b8b8; background: rgba(194, 58, 58, 0.12);
+    border: 1px solid rgba(194, 58, 58, 0.4); border-radius: 6px;
+    padding: 0.8rem 0.9rem;
+}
+.note { font-family: var(--sans); font-size: 0.8rem; color: var(--text-3); text-align: center; line-height: 1.6; }
+.hidden { display: none !important; }
+
+/* Member card */
+.card {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #1a1714 0%, #0c0c0c 55%, #0a0a0a 100%);
+    border: 1px solid rgba(201, 169, 98, 0.25);
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+}
+.card-top { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 1.25rem 0; }
+.card-top img { width: 46px; height: 46px; }
+.card-top .label { font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.22em; color: var(--gold); text-align: right; }
+.card-top .pts { font-family: var(--sans); font-size: 1.6rem; font-weight: 300; text-align: right; line-height: 1.1; }
+.card-strip {
+    margin-top: 1rem; height: 120px;
+    background: linear-gradient(rgba(10,10,10,0.35), rgba(10,10,10,0.85)), url('/assets/rewards/wallet-hero.jpg') center/cover;
+    display: flex; align-items: flex-end; padding: 0 1.25rem 0.9rem;
+}
+.card-strip .member { font-size: 1.6rem; font-weight: 400; letter-spacing: 0.02em; }
+.card-body { padding: 1.1rem 1.25rem 1.4rem; }
+.card-meta { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--sans); }
+.card-meta .label { font-size: 0.6rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; }
+.card-meta .value { font-size: 0.9rem; color: var(--text); }
+.qr { background: var(--text); border-radius: 10px; padding: 10px; width: 190px; margin: 1.4rem auto 0.5rem; }
+.qr svg { width: 100%; height: auto; }
+.card-number { text-align: center; font-family: var(--sans); font-size: 0.85rem; letter-spacing: 0.2em; color: var(--text-2); }
+
+.progress { margin-top: 1.25rem; }
+.progress-bar { height: 3px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.progress-bar span { display: block; height: 100%; background: var(--gold); width: 0; transition: width 1s ease; }
+.progress p { font-family: var(--sans); font-size: 0.8rem; color: var(--text-2); margin-top: 0.5rem; }
+
+.available {
+    margin-top: 1.5rem; padding: 1rem 1.1rem;
+    border: 1px solid var(--gold-soft); border-radius: 10px;
+    background: rgba(201, 169, 98, 0.06);
+}
+.available p { font-family: var(--sans); font-size: 0.85rem; color: var(--text-2); }
+.available ul { list-style: none; margin-top: 0.5rem; }
+.available li { font-size: 1.1rem; }
+
+.history { list-style: none; border-top: 1px solid var(--line); }
+.history li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--line); font-family: var(--sans); font-size: 0.88rem; }
+.history .when { display: block; color: var(--text-3); font-size: 0.75rem; }
+.history .pts { white-space: nowrap; }
+.history .pts.plus { color: var(--gold); }
+.history li.voided { opacity: 0.45; text-decoration: line-through; }
+
+.terms { font-family: var(--sans); font-size: 0.78rem; color: var(--text-3); white-space: pre-line; line-height: 1.7; }
+section { margin-top: 2.5rem; }
+
+.welcome {
+    font-family: var(--sans); font-size: 0.9rem; text-align: center;
+    color: var(--text); background: rgba(201, 169, 98, 0.12);
+    border: 1px solid var(--gold-soft); border-radius: 8px;
+    padding: 0.85rem 1rem; margin-bottom: 1.5rem;
+}
+
+.skeleton { text-align: center; color: var(--text-3); font-style: italic; padding: 4rem 0; }
+footer.small { margin-top: 3rem; text-align: center; font-family: var(--sans); font-size: 0.75rem; color: var(--text-3); }
+footer.small a { color: var(--text-3); }

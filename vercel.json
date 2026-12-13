@@ -3,7 +3,12 @@
   "builds": [
     {
       "src": "server.js",
-      "use": "@vercel/node"
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "lib/rewards/pass-model/**"
+        ]
+      }
     },
     {
       "src": "google0ff91bc68c9b615b.html",
@@ -48,6 +53,10 @@
     {
       "src": "tools/**",
       "use": "@vercel/static"
+    },
+    {
+      "src": "rewards/**",
+      "use": "@vercel/static"
     }
   ],
   "routes": [
@@ -86,6 +95,22 @@
     {
       "src": "/admin/?$",
       "dest": "/server.js"
+    },
+    {
+      "src": "/admin/rewards/?$",
+      "dest": "/admin/rewards.html"
+    },
+    {
+      "src": "/admin/rewards\\.html",
+      "dest": "/admin/rewards.html"
+    },
+    {
+      "src": "/(join|rewards)/?$",
+      "dest": "/rewards/index.html"
+    },
+    {
+      "src": "/rewards/(.*)",
+      "dest": "/rewards/$1"
     },
     {
       "src": "/assets/(.*)",

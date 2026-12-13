@@ -92,6 +92,9 @@ const ExperienceMedia = mongoose.model('ExperienceMedia', experienceMediaSchema)
 // Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+// Server-side rewards code and pass artwork are not public files (matters for local dev,
+// where the whole folder is served statically).
+app.use('/lib', (req, res) => res.sendStatus(404));
 app.use(express.static(__dirname));
 
 // Session configuration with MongoDB store
@@ -710,6 +713,12 @@ app.put('/api/settings/video-url', requireAuthAPI, async (req, res) => {
         res.status(500).json({ error: 'Server error' });
     }
 });
+
+// ============================================
+// Ensō Rewards (loyalty program + Apple/Google Wallet)
+// ============================================
+
+app.use(require('./lib/rewards/routes'));
 
 // ============================================
 // MAIN ROUTES

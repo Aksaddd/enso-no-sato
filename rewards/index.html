@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Ensō Rewards | Ensō no Sato</title>
+    <meta name="description" content="Join Ensō Rewards. Earn points every time you dine at Ensō no Sato in Huntington, NY, and keep your card in Apple Wallet or Google Wallet.">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <meta property="og:title" content="Ensō Rewards">
+    <meta property="og:description" content="Earn points every visit to Ensō no Sato.">
+    <meta property="og:image" content="https://www.ensonosato.com/assets/og-image.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/rewards/rewards.css">
+</head>
+<body>
+<main class="wrap">
+    <div class="brand"><a href="/"><img src="/assets/logo.png" alt="Ensō no Sato"></a></div>
+
+    <p class="eyebrow">Ensō no Sato</p>
+    <h1 id="programName">Ensō Rewards</h1>
+    <p class="lede" id="lede">Earn points every time you dine with us.</p>
+
+    <div id="returning" class="hidden" style="margin-top:2rem">
+        <a class="btn ghost" href="/rewards/card.html">View my card</a>
+    </div>
+
+    <div class="divider"></div>
+
+    <div id="closed" class="hidden">
+        <p class="note">Enrollment is closed right now. Please check back soon.</p>
+    </div>
+
+    <form id="joinForm" novalidate>
+        <div class="row">
+            <label>First name<input name="firstName" autocomplete="given-name" required maxlength="60"></label>
+            <label>Last name<input name="lastName" autocomplete="family-name" maxlength="60"></label>
+        </div>
+        <label>Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(631) 555-0123" required></label>
+        <label>Email <span class="opt">(optional)</span><input name="email" type="email" inputmode="email" autocomplete="email"></label>
+        <label>Birthday <span class="opt">(optional, for a birthday treat)</span>
+            <div class="row">
+                <select name="bmonth" aria-label="Birth month"><option value="">Month</option></select>
+                <select name="bday" aria-label="Birth day"><option value="">Day</option></select>
+            </div>
+        </label>
+        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+        <label class="check"><input type="checkbox" name="agree" required> <span>I agree to the <a href="#terms">program terms</a>.</span></label>
+        <label class="check"><input type="checkbox" name="marketingOptIn"> <span>Send me occasional news about seasonal menus and events. You can unsubscribe at any time.</span></label>
+
+        <div id="formError" class="error hidden" role="alert"></div>
+        <button class="btn" type="submit" id="submitBtn">Join &amp; get my card</button>
+        <p class="note">Already a member? Ask your server to look up your card.</p>
+    </form>
+
+    <section>
+        <h2>Rewards</h2>
+        <ul class="ladder" id="ladder"></ul>
+    </section>
+
+    <section id="terms">
+        <h2>Program terms</h2>
+        <p class="terms" id="termsText"></p>
+    </section>
+
+    <footer class="small">
+        <a href="/">Ensō no Sato</a> · 273 Main Street, Huntington, NY · <a href="tel:+16314704589">631-470-4589</a>
+    </footer>
+</main>
+
+<script src="/rewards/wallet-buttons.js"></script>
+<script>
+(function () {
+    var form = document.getElementById('joinForm');
+    var errorBox = document.getElementById('formError');
+    var submitBtn = document.getElementById('submitBtn');
+
+    if (EnsoRewards.loadToken()) document.getElementById('returning').classList.remove('hidden');
+
+    var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    months.forEach(function (m, i) { form.bmonth.add(new Option(m, String(i + 1).padStart(2, '0'))); });
+    for (var d = 1; d <= 31; d++) form.bday.add(new Option(d, String(d).padStart(2, '0')));
+
+    function showError(msg) {
+        errorBox.textContent = msg;
+        errorBox.classList.remove('hidden');
+        errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    fetch('/api/rewards/program').then(function (r) { return r.json(); }).then(function (p) {
+        document.getElementById('programName').textContent = p.programName;
+        document.title = p.programName + ' | Ensō no Sato';
+        var per = p.pointsPerDollar === 1 ? '1 point' : p.pointsPerDollar + ' points';
+        document.getElementById('lede').textContent = 'Earn ' + per + ' for every $1 you spend' +
+            (p.welcomeBonus ? ', plus ' + p.welcomeBonus + ' bonus points when you join.' : '.');
+        var ladder = document.getElementById('ladder');
+        p.rewards.forEach(function (r) {
+            var li = document.createElement('li');
+            li.innerHTML = '<span><span class="name"></span><span class="desc"></span></span><span class="cost"></span>';
+            li.querySelector('.name').textContent = r.name;
+            li.querySelector('.desc').textContent = r.description || '';
+            li.querySelector('.cost').textContent = r.cost.toLocaleString('en-US') + ' pts';
+            ladder.appendChild(li);
+        });
+        document.getElementById('termsText').textContent = p.terms;
+        if (!p.enabled) {
+            form.classList.add('hidden');
+            document.getElementById('closed').classList.remove('hidden');
+        }
+    }).catch(function () {});
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        errorBox.classList.add('hidden');
+        if (!form.firstName.value.trim()) return showError('Please enter your first name.');
+        if (form.phone.value.replace(/\D/g, '').length < 10) return showError('Please enter a valid mobile number.');
+        if (!form.agree.checked) return showError('Please accept the program terms.');
+        if ((form.bmonth.value && !form.bday.value) || (!form.bmonth.value && form.bday.value)) {
+            return showError('Please choose both a birth month and day, or leave both empty.');
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Creating your card…';
+        fetch('/api/rewards/join', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                firstName: form.firstName.value,
+                lastName: form.lastName.value,
+                phone: form.phone.value,
+                email: form.email.value,
+                birthday: form.bmonth.value && form.bday.value ? form.bmonth.value + '-' + form.bday.value : '',
+                agree: form.agree.checked,
+                marketingOptIn: form.marketingOptIn.checked,
+                website: form.website.value
+            })
+        }).then(function (r) {
+            return r.json().then(function (data) { return { ok: r.ok, data: data }; });
+        }).then(function (res) {
+            if (!res.ok) throw new Error(res.data.error || 'Something went wrong.');
+            if (!res.data.accessToken) throw new Error('Something went wrong. Please try again.');
+            EnsoRewards.saveToken(res.data.accessToken);
+            location.href = '/rewards/card.html?welcome=1#t=' + encodeURIComponent(res.data.accessToken);
+        }).catch(function (err) {
+            showError(err.message || 'Something went wrong. Please try again.');
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Join & get my card';
+        });
+    });
+})();
+</script>
+</body>
+</html>
